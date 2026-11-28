@@ -20,8 +20,6 @@ VerifyOnce-Clean-Structure/
     └── js/app.js
 ```
 
-There are no separate `backend/` and `frontend/` directories. Flask's `templates/` and `static/` folders are the only supporting folders needed by this layout.
-
 ## Run locally (Windows PowerShell)
 
 ```powershell
@@ -34,8 +32,6 @@ python app.py
 ```
 
 Open `http://127.0.0.1:5000`.
-
-Demo OTP defaults to `123456`. You can change it in your local `.env` file. The demo store is in memory and resets when the server restarts.
 
 ## Render deployment
 

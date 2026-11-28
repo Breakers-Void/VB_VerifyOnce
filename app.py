@@ -1,9 +1,3 @@
-"""VerifyOnce Flask application.
-
-Hackathon prototype only: authentication and citizen records use temporary
-in-memory storage until the team's Supabase schema is finalized and integrated.
-Never use real identity documents or sensitive citizen data in this demo.
-"""
 
 import os
 import re

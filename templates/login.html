@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Sign in &middot; VerifyOnce
+  </title>
+  <link href="{{ url_for('static', filename='css/app.css') }}" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="shell topbar">
+   <a class="brand" href="/">
+    verify
+    <span>
+     once
+    </span>
+   </a>
+   <div class="top-links">
+    <a href="/">
+     Home
+    </a>
+    <a href="/register">
+     Create account
+    </a>
+   </div>
+  </header>
+  <main class="shell auth-wrap">
+   <section class="auth-copy reveal">
+    <span class="eyebrow">
+     Your identity, one place
+    </span>
+    <h1>
+     Welcome back
+     <br/>
+     to simpler services.
+    </h1>
+    <p>
+     Sign in to access your reusable citizen profile, supporting documents and application updates.
+    </p>
+    <div class="identity-art">
+     <small>
+      VERIFYONCE &middot; DIGITAL CITIZEN PROFILE
+     </small>
+     <strong>
+      One profile.
+      <br/>
+      Many possibilities.
+     </strong>
+     <small>
+      Secure &middot; Reusable &middot; Transparent
+     </small>
+    </div>
+   </section>
+   <section class="auth-card reveal">
+    <span class="eyebrow">
+     Citizen portal
+    </span>
+    <h2>
+     Sign in
+    </h2>
+    <p class="muted">
+     Use your registered email or mobile number.
+    </p>
+    <form class="form" id="loginForm">
+     <div class="field">
+      <label for="identity">
+       Email or mobile number
+      </label>
+      <input autocomplete="username" id="identity" name="identity" placeholder="you@example.com" required=""/>
+     </div>
+     <div class="field">
+      <label for="password">
+       Password
+      </label>
+      <input autocomplete="current-password" id="password" minlength="6" name="password" placeholder="Enter your password" required="" type="password"/>
+     </div>
+     <div class="notice" id="formNotice" role="status">
+     </div>
+     <button class="btn" type="submit">
+      Sign in
+      <span aria-hidden="true">
+       &rarr;
+      </span>
+     </button>
+     <p class="fine">
+      Demo integration: sign in using an account registered and OTP-verified with this local Flask server.
+     </p>
+    </form>
+    <p class="auth-foot">
+     New to VerifyOnce?
+     <a href="/register">
+      Create your profile
+     </a>
+    </p>
+   </section>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}">
+  </script>
+ </body>
+</html>
+

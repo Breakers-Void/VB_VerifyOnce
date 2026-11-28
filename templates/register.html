@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Create profile &middot; VerifyOnce
+  </title>
+  <link href="{{ url_for('static', filename='css/app.css') }}" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="shell topbar">
+   <a class="brand" href="/">
+    verify
+    <span>
+     once
+    </span>
+   </a>
+   <div class="top-links">
+    <a href="/">
+     Home
+    </a>
+    <a href="/login">
+     Sign in
+    </a>
+   </div>
+  </header>
+  <main class="shell auth-wrap">
+   <section class="auth-copy reveal">
+    <span class="eyebrow">
+     Get started
+    </span>
+    <h1>
+     One profile.
+     <br/>
+     Less repetition.
+    </h1>
+    <p>
+     Create your account once. After the demo verification flow, your reusable profile can help you apply to participating services with less repeated data entry.
+    </p>
+    <div class="identity-art">
+     <small>
+      YOUR VERIFYONCE JOURNEY
+     </small>
+     <strong>
+      Register &rarr; Verify
+      <br/>
+      &rarr; Reuse
+     </strong>
+     <small>
+      Sample demo flow &middot; Not a government identity credential
+     </small>
+    </div>
+   </section>
+   <section class="auth-card reveal">
+    <span class="eyebrow">
+     Citizen registration
+    </span>
+    <h2>
+     Create your account
+    </h2>
+    <p class="muted">
+     Start with your basic contact details.
+    </p>
+    <form class="form" id="registerForm">
+     <div class="field">
+      <label for="fullName">
+       Full name
+      </label>
+      <input autocomplete="name" id="fullName" minlength="2" name="fullName" placeholder="Enter your full name" required=""/>
+     </div>
+     <div class="field">
+      <label for="email">
+       Email address
+      </label>
+      <input autocomplete="email" id="email" name="email" placeholder="you@example.com" required="" type="email"/>
+     </div>
+     <div class="field">
+      <label for="mobile">
+       Mobile number
+      </label>
+      <input autocomplete="tel" id="mobile" inputmode="numeric" name="mobile" pattern="[0-9]{10}" placeholder="10-digit mobile number" required=""/>
+     </div>
+     <div class="field">
+      <label for="newPassword">
+       Create password
+      </label>
+      <input autocomplete="new-password" id="newPassword" minlength="8" name="password" placeholder="At least 8 characters" required="" type="password"/>
+     </div>
+     <div class="field" hidden="" id="otpField">
+      <label for="otp">
+       Demo OTP
+      </label>
+      <input autocomplete="one-time-code" id="otp" inputmode="numeric" maxlength="6" name="otp" pattern="[0-9]{6}" placeholder="Enter 6-digit demo OTP"/>
+     </div>
+     <div class="notice" id="formNotice" role="status">
+     </div>
+     <button class="btn" id="registerSubmit" type="submit">
+      Create demo account
+      <span aria-hidden="true">
+       &rarr;
+      </span>
+     </button>
+     <p class="fine">
+      Hackathon demo only. OTP is simulated by the local backend; no SMS is sent and no real identity is verified. Use fictional details only.
+     </p>
+    </form>
+    <p class="auth-foot">
+     Already registered?
+     <a href="/login">
+      Sign in
+     </a>
+    </p>
+   </section>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}">
+  </script>
+ </body>
+</html>
+

@@ -9,8 +9,6 @@ from flask import Flask, jsonify, render_template, request
 from flask_jwt_extended import JWTManager, create_access_token, get_jwt_identity, jwt_required
 from werkzeug.security import check_password_hash, generate_password_hash
 
-
-# Load local .env when running on a developer machine. Render uses dashboard env vars.
 load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent

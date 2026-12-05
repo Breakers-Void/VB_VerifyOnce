@@ -1,249 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width,initial-scale=1" name="viewport"/>
-  <title>
-   Citizen dashboard &middot; VerifyOnce
-  </title>
-  <link href="{{ url_for('static', filename='css/app.css') }}" rel="stylesheet"/>
- </head>
- <body>
-  <header class="shell topbar">
-   <a class="brand" href="/">
-    verify
-    <span>
-     once
-    </span>
-   </a>
-   <div class="top-links">
-    <span class="muted" id="headerName">
-     Citizen portal
-    </span>
-    <a class="btn secondary" href="/" id="logoutBtn">
-     Sign out
-    </a>
-   </div>
-  </header>
-  <div class="shell app-layout">
-   <aside class="sidebar">
-    <div class="side-label">
-     Workspace
+{% extends "base.html" %}
+{% block title %}Citizen workspace — VerifyOnce{% endblock %}
+{% block content %}
+<main class="workspace wrap" data-auth-page="citizen">
+  <aside class="workspace-side">
+    <div class="side-caption">WORKSPACE</div><a class="side-item active" href="/dashboard">▦ <span>Overview</span></a>
+    <a class="side-item" href="/dashboard#profile">◎ <span>My profile</span></a><a class="side-item" href="/documents">▤ <span>Documents</span></a><a class="side-item" href="/schemes">◇ <span>Schemes & applications</span></a>
+    <div class="side-divider"></div><div class="side-caption">ACCOUNT</div><button class="side-item side-button" id="logoutBtn">↪ <span>Sign out</span></button>
+    <div class="side-foot">VERIFYONCE<br><small>DEMO WORKSPACE</small></div>
+  </aside>
+  <section class="workspace-main">
+    <div class="workspace-heading"><div><div class="eyebrow">CITIZEN WORKSPACE</div><h1 id="welcomeName">Welcome back</h1><p class="muted-text">Your reusable profile, documents and applications.</p></div><div class="user-badge" id="avatar">VO</div></div>
+    <div class="notice" id="dashboardNotice" role="status" aria-live="polite"></div>
+    <div class="stats-grid">
+      <article class="metric-card"><span>PROFILE STATUS</span><strong id="profileStatus">Loading…</strong><small>Based on the current profile response</small></article>
+      <article class="metric-card"><span>DOCUMENTS</span><strong id="documentCount">—</strong><small id="documentState">Waiting for document module</small></article>
+      <article class="metric-card"><span>APPLICATIONS</span><strong id="applicationCount">—</strong><small id="applicationState">Waiting for applications module</small></article>
     </div>
-    <a class="side-link active" href="/dashboard">
-     ▦ &nbsp; Overview
-    </a>
-    <a class="side-link" href="#profile">
-     ◎ &nbsp; My profile
-    </a>
-    <a class="side-link" href="#documents">
-     ▤ &nbsp; Documents
-    </a>
-    <a class="side-link" href="#applications">
-     ▣ &nbsp; Applications
-    </a>
-    <a class="side-link" href="#support">
-     ? &nbsp; Help &amp; support
-    </a>
-   </aside>
-   <main class="main">
-    <div class="welcome">
-     <div>
-      <span class="eyebrow">
-       Citizen dashboard
-      </span>
-      <h1 id="welcomeName">
-       Welcome back
-      </h1>
-      <p class="muted">
-       Here's a snapshot of your VerifyOnce profile.
-      </p>
-     </div>
-     <div class="avatar" id="avatar">
-      VO
-     </div>
+    <section class="content-panel" id="profile"><div class="panel-title"><div><div class="eyebrow">YOUR IDENTITY</div><h2>Reusable citizen profile</h2></div><span class="state-tag" id="verificationBadge">Loading</span></div>
+      <div class="identity-row"><div class="identity-avatar">◎</div><div class="identity-info"><b id="profileName">Loading profile…</b><small id="profileContact">—</small></div><div class="citizen-id"><small>VERIFYONCE CITIZEN ID</small><b id="citizenId">Pending</b></div></div>
+      <p class="helper-copy">This is a demo identifier issued by the prototype after simulated contact verification. It is not an official identity credential.</p>
+    </section>
+    <div class="two-panels">
+      <section class="content-panel"><div class="panel-title"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Recent applications</h2></div><a class="inline-link" href="/schemes">Explore ↗</a></div><div id="applicationList" class="empty-state"><span>▣</span><b>Checking application service</b><p>Application history will appear here when the backend module is connected.</p></div></section>
+      <section class="content-panel"><div class="panel-title"><div><div class="eyebrow">QUICK ACTIONS</div><h2>Continue your journey</h2></div></div><a class="action-tile" href="/documents"><span>▤</span><div><b>Manage documents</b><small>View upload and processing status</small></div><i>↗</i></a><a class="action-tile" href="/schemes"><span>◇</span><div><b>Explore demo schemes</b><small>Review requirements and start a demo</small></div><i>↗</i></a></section>
     </div>
-    <section class="stats">
-     <article class="stat">
-      <span class="muted">
-       Profile completion
-      </span>
-      <div class="num">
-       75%
-      </div>
-      <p>
-       2 details left to review
-      </p>
-      <div class="progress">
-       <span style="width:75%">
-       </span>
-      </div>
-     </article>
-     <article class="stat">
-      <span class="muted">
-       Documents added
-      </span>
-      <div class="num">
-       3
-      </div>
-      <p>
-       Uploads will appear here after document module integration
-      </p>
-     </article>
-     <article class="stat">
-      <span class="muted">
-       Applications
-      </span>
-      <div class="num">
-       2
-      </div>
-      <p>
-       Application API coming next
-      </p>
-     </article>
-    </section>
-    <section class="panel" id="profile">
-     <div class="panel-head">
-      <h3>
-       Your reusable citizen profile
-      </h3>
-      <span class="pill pending" id="verificationBadge">
-       Demo contact verified
-      </span>
-     </div>
-     <div class="profile-row">
-      <div class="profile-icon">
-       ◎
-      </div>
-      <div style="flex:1">
-       <strong id="profileName">
-        Demo Citizen
-       </strong>
-       <small id="citizenId">
-        Citizen ID pending
-       </small>
-      </div>
-      <a class="btn secondary" href="#documents">
-       View profile
-      </a>
-     </div>
-     <p class="fine" style="margin-top:13px">
-      A permanent Citizen ID is issued only after the verification workflow. This sample screen does not generate a real ID.
-     </p>
-    </section>
-    <section class="panel" id="applications">
-     <div class="panel-head">
-      <h3>
-       Recent applications
-      </h3>
-      <a class="muted" href="#services" style="font-size:13px">
-       Explore services &rarr;
-      </a>
-     </div>
-     <div class="application">
-      <div>
-       <strong>
-        Scholarship Benefit (sample)
-       </strong>
-       <small>
-        Application VO-DEMO-0001 &middot; Submitted 18 Nov 2026
-       </small>
-       <div class="progress">
-        <span style="width:66%">
-        </span>
-       </div>
-      </div>
-      <span class="pill pending">
-       Under review
-      </span>
-     </div>
-     <div class="application">
-      <div>
-       <strong>
-        Income Certificate (sample)
-       </strong>
-       <small>
-        Application VO-DEMO-0002 &middot; Draft
-       </small>
-       <div class="progress">
-        <span style="width:28%">
-        </span>
-       </div>
-      </div>
-      <span class="pill">
-       Draft
-      </span>
-     </div>
-    </section>
-    <section class="panel" id="documents">
-     <div class="panel-head">
-      <h3>
-       Documents &amp; next steps
-      </h3>
-      <span class="muted" style="font-size:12px">
-       Fictional demo data
-      </span>
-     </div>
-     <div class="quick-actions">
-      <a class="quick" href="#">
-       <span class="eyebrow">
-        01 &middot; Documents
-       </span>
-       <b>
-        Review uploaded documents
-       </b>
-       <small>
-        Check document status and extracted sample fields.
-       </small>
-      </a>
-      <a class="quick" href="#services" id="serviceAction">
-       <span class="eyebrow">
-        02 &middot; Services
-       </span>
-       <b>
-        Explore available services
-       </b>
-       <small>
-        See which applications can reuse your profile.
-       </small>
-      </a>
-     </div>
-    </section>
-    <section class="panel" id="services">
-     <div class="panel-head">
-      <h3>
-       Participating services
-      </h3>
-      <span class="muted" style="font-size:12px">
-       Illustrative only
-      </span>
-     </div>
-     <div class="quick-actions">
-      <div class="quick">
-       <b>
-        Income Certificate
-       </b>
-       <small>
-        Sample service &middot; eligibility rules to be configured
-       </small>
-      </div>
-      <div class="quick">
-       <b>
-        Scholarship Benefit
-       </b>
-       <small>
-        Sample service &middot; eligibility rules to be configured
-       </small>
-      </div>
-     </div>
-    </section>
-    <p class="footer-note">
-     VERIFYONCE HACKATHON PROTOTYPE &middot; SAMPLE DATA ONLY &middot; NOT AN OFFICIAL GOVERNMENT PORTAL
-    </p>
-   </main>
-  </div>
-  <script src="{{ url_for('static', filename='js/app.js') }}">
-  </script>
- </body>
-</html>
-
+    <p class="disclaimer">PRELIMINARY INFORMATION ONLY · AUTOMATED RESULTS ARE NOT OFFICIAL DECISIONS</p>
+  </section>
+</main>
+{% endblock %}

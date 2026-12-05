@@ -1,0 +1,24 @@
+{
+  "name": "Demo Scholarship (fictional)",
+  "description": "Synthetic demonstration criteria only; not an official scheme.",
+  "rules": {
+    "age": {
+      "operator": "greater_than_or_equal",
+      "value": 18,
+      "message": "Applicant age meets the demo minimum."
+    },
+    "annual_income": {
+      "operator": "less_than_or_equal",
+      "value": 200000,
+      "message": "Annual income is within the demo ceiling."
+    },
+    "state": {
+      "operator": "in",
+      "value": [
+        "Delhi",
+        "Uttar Pradesh"
+      ],
+      "message": "State is in the demo coverage list."
+    }
+  }
+}\n

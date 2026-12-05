@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Documents — VerifyOnce{% endblock %}
+{% block content %}
+<main class="workspace wrap" data-auth-page="citizen">
+  {% include "_workspace_nav.html" %}
+  <section class="workspace-main">
+    <div class="workspace-heading"><div><div class="eyebrow">DOCUMENT CENTRE</div><h1>Your documents</h1><p class="muted-text">A clear view of supporting information for your demo applications.</p></div></div>
+    <section class="content-panel upload-panel"><div class="upload-symbol">＋</div><h2>Document upload is not connected yet</h2><p>The backend currently exposes a read-only placeholder. Uploads will be enabled after the database schema, private storage and file-validation contract are finalized.</p><div class="file-picker"><label for="documentFile">Choose a sample file <span>Browse files</span></label><input id="documentFile" type="file"><div id="selectedFile" class="file-selection" aria-live="polite">No file selected · Upload is not enabled</div></div><div class="upload-preview"><span>▤</span><div><b>citizen-documents</b><small>Planned private Supabase Storage bucket</small></div><span class="state-tag">PENDING INTEGRATION</span></div><p class="helper-copy">File selection is a UI preview only; nothing is uploaded. Accepted formats and limits will be shown after backend validation rules are finalized. Do not select real Aadhaar, PAN, bank, health or other sensitive documents.</p></section>
+    <section class="content-panel"><div class="panel-title"><div><div class="eyebrow">DOCUMENT LIBRARY</div><h2>Uploaded files</h2></div><span class="state-tag" id="documentModuleStatus">Checking API</span></div><div id="documentList" class="empty-state"><span>▤</span><b>Loading document metadata</b><p>Only backend-confirmed document records will be shown here.</p></div></section>
+  </section>
+</main>
+{% endblock %}

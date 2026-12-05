@@ -1,0 +1,8 @@
+VERIFYONCE — FICTIONAL SAMPLE DOCUMENT
+This document is synthetic and created only for software testing.
+Name: Rahul Sharma
+Age: 22
+Annual Income: 150000
+State: Delhi
+Document Type: Sample Income Certificate
+NOT VALID FOR IDENTIFICATION OR GOVERNMENT APPLICATIONS.

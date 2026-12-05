@@ -1,30 +1,43 @@
-# VerifyOnce – Apply Everywhere
+# VerifyOnce — Apply Everywhere
 
-VerifyOnce is a hackathon prototype for a reusable citizen profile and a simplified application workflow. It is not an official government identity or verification service.
+A Flask hackathon prototype for a reusable citizen profile and document-assisted application preparation. It is **not** an official government portal or identity-verification service.
 
-## Project structure
+## Frontend update
+
+The current frontend has been refreshed with a dark, responsive design system, reusable Flask templates, accessible form states and progressive GSAP motion.
+
+### Screens included
+
+- Landing page with product explanation, workflow and feature sections.
+- Citizen registration with client-side validation and the existing registration + simulated OTP APIs.
+- Login using email/mobile and password.
+- Citizen dashboard populated from the authenticated profile, documents and applications APIs.
+- Document centre with explicit pending-integration state (upload is not exposed because the backend has no finalized upload API).
+- Illustrative demo scheme catalogue and application-history area (scheme catalogue/create APIs are not finalized).
+- Officer review workspace as a **design-only preview**; there is no officer authentication, review queue or review-action API yet.
+
+### Frontend files
 
 ```text
-VB_VerifyOnce-main/
-├── app.py
-├── requirements.txt
-├── .env.example
-├── API_DOCUMENTATION.md
-├── BACKEND_STATUS.md
-├── rules/
-│   └── rules_engine.py
-├── services/
-│   ├── supabase_client.py
-│   ├── document_storage.py
-│   └── ocr_service.py
-├── templates/
-├── static/
-├── test_app.py
-├── test_ocr.py
-└── test_rules.py
+templates/
+├── base.html
+├── index.html
+├── register.html
+├── login.html
+├── dashboard.html
+├── documents.html
+├── schemes.html
+├── officer.html
+└── _workspace_nav.html
+
+static/
+├── css/app.css
+└── js/app.js
 ```
 
-## Local setup (Windows PowerShell)
+`base.html` contains shared navigation, metadata, footer and external GSAP includes. `app.css` contains the responsive visual system. `app.js` contains API calls, form state, session handling, pending-module states and progressive animation setup.
+
+## Run locally (Windows PowerShell)
 
 ```powershell
 py -m venv .venv
@@ -37,7 +50,7 @@ python app.py
 
 Open `http://127.0.0.1:5000`.
 
-Run backend API tests:
+Run tests:
 
 ```powershell
 python -m pytest -v
@@ -50,38 +63,40 @@ python test_ocr.py
 python test_rules.py
 ```
 
-## Configuration
+## API integration boundary
 
-Set `APP_MODE=demo` for local demonstration. Set distinct, long random `SECRET_KEY` and `JWT_SECRET_KEY` values in the server environment. Never commit `.env`, paste secrets into chat, or expose the Supabase secret key to browser JavaScript.
+The frontend currently integrates only the starter API contracts documented in [API_DOCUMENTATION.md](API_DOCUMENTATION.md):
 
-`APP_MODE=production` currently disables the demo in-memory authentication routes. Persistent authentication must be implemented against the finalized database schema before enabling real users.
-
-## Current backend APIs
-
-- `GET /api/health`
 - `POST /api/auth/register`
 - `POST /api/auth/otp/verify`
 - `POST /api/auth/login`
-- `GET /api/citizens/me` (Bearer JWT required)
-- `GET /api/documents` (Bearer JWT required; pending database integration)
-- `GET /api/applications` (Bearer JWT required; pending database and automation integration)
+- `GET /api/citizens/me`
+- `GET /api/documents`
+- `GET /api/applications`
 
-See [API_DOCUMENTATION.md](API_DOCUMENTATION.md) for request and response details. See [BACKEND_STATUS.md](BACKEND_STATUS.md) for completed work, dependencies and limitations.
+JWTs are held in `sessionStorage` and sent as `Authorization: Bearer ...` to match the current Flask API contract. This is a pragmatic prototype choice, not the preferred production session design: a production deployment should consider secure, HttpOnly, SameSite cookies and CSRF protection, agreed with the backend lead.
 
-## Deployment
+The UI does not fabricate API records. `module_status: pending_integration` is displayed as pending rather than being represented as a genuine empty account. Scheme cards are clearly labelled illustrative previews. The officer workspace is not connected to APIs and must not be treated as an authorization boundary.
 
-Render build command: `pip install -r requirements.txt`
+## Backend and database status
 
-Render start command: `gunicorn app:app`
+See [DATABASE_ARCHITECTURE_REVIEW.md](DATABASE_ARCHITECTURE_REVIEW.md) for the PRD-based architecture review and proposed logical entities awaiting Backend Lead approval. The database PRD describes conceptual entities (`citizens`/`users`, `documents`, `schemes`, `applications`, `automation_results`, `reviews`, `audit_logs`) but explicitly leaves final table names and fields to the database teammate. No SQL schema has been invented or added in this frontend update. Coordinate the final schema and API request/response contracts with the backend and database leads before enabling persistence, uploads, scheme submission or officer actions.
 
-Set environment variables in Render's dashboard, not in source control. Do not deploy with `APP_MODE=demo` for real users. Production authentication is intentionally blocked until Supabase persistence and the agreed schema are integrated.
+The current authentication implementation is in-memory demo/test only. Accounts disappear when the process restarts. `APP_MODE=production` intentionally disables demo authentication until persistent auth is implemented.
 
-## Prototype limitations
+## Configuration and deployment
 
-- Demo accounts and OTP state are held in process memory and disappear on restart.
+Set `APP_MODE=demo` for local hackathon demonstration. Set distinct, long random `SECRET_KEY` and `JWT_SECRET_KEY` values in the server environment. Never commit `.env` or expose Supabase secret/service keys to browser JavaScript.
+
+Render:
+- Build: `pip install -r requirements.txt`
+- Start: `gunicorn app:app`
+
+## Prototype safety
+
+- Use fictional names and synthetic records only.
+- Do not upload real Aadhaar, PAN, bank, health or other sensitive documents.
 - OTP is simulated; no SMS/email provider is connected.
-- Generated Citizen IDs are demo identifiers only.
-- Document and application endpoints are placeholders until the database and automation interfaces are finalized.
-- OCR text extraction does not prove document authenticity.
-- Every automated eligibility result must remain preliminary and subject to authorized officer review.
-- Use fictional test documents only. Do not upload real Aadhaar, PAN, bank, health or other sensitive documents.
+- OCR output is untrusted and does not establish document authenticity.
+- Scheme rules and results are illustrative and preliminary, never official decisions.
+- Human review must remain available for uncertain or consequential cases.

@@ -2,6 +2,7 @@
 
 Current authentication storage is deliberately demo-only and in-memory. The
 Supabase persistence layer must replace it after the database schema is agreed.
+
 """
 
 import os
@@ -126,6 +127,19 @@ def create_app(test_config=None):
     @app.get("/dashboard")
     def dashboard_page():
         return render_template("dashboard.html")
+
+    @app.get("/documents")
+    def documents_page():
+        return render_template("documents.html")
+
+    @app.get("/schemes")
+    def schemes_page():
+        return render_template("schemes.html")
+
+    @app.get("/officer")
+    def officer_page():
+        # UI-only preview until officer authentication and review APIs are approved.
+        return render_template("officer.html")
 
     # API
     @app.get("/api/health")

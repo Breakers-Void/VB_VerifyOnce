@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="VerifyOnce — one reusable citizen profile for simpler applications.">
+  <title>{% block title %}VerifyOnce — Apply Everywhere{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header wrap">
+    <a class="brand" href="/"><span class="brand-mark">V</span><span>verify<span class="brand-accent">once</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/#how">How it works</a><a href="/#features">Features</a>
+      <a href="/dashboard">Citizen portal</a>
+    </nav>
+    <div class="header-actions">
+      <a class="nav-login" href="/login">Sign in</a><a class="button button-small" href="/register">Get started <span>↗</span></a>
+    </div>
+  </header>
+  {% block content %}{% endblock %}
+  <footer class="site-footer wrap">
+    <a class="brand" href="/"><span class="brand-mark">V</span><span>verify<span class="brand-accent">once</span></span></a>
+    <span>Hackathon prototype · Sample data only · Not an official government portal</span>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

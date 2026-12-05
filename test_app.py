@@ -93,3 +93,9 @@ def test_production_mode_disables_demo_auth(client):
     app = create_app({"TESTING": True, "APP_MODE": "production"})
     response = app.test_client().post("/api/auth/register", json={})
     assert response.status_code == 503
+
+
+def test_frontend_pages_render(client):
+    for path in ["/", "/register", "/login", "/dashboard", "/documents", "/schemes", "/officer"]:
+        response = client.get(path)
+        assert response.status_code == 200, path

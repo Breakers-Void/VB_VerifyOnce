@@ -1,102 +1,405 @@
+
 # VerifyOnce — Apply Everywhere
 
-A Flask hackathon prototype for a reusable citizen profile and document-assisted application preparation. It is **not** an official government portal or identity-verification service.
+> **Verify once. Reuse responsibly. Apply with clarity.**
+>
+> A citizen-profile and document-assisted application-preparation prototype built for the Homingo Hackathon — Automation Track.
 
-## Frontend update
+VerifyOnce explores how a person could maintain a reusable profile and use supporting documents to prepare applications for multiple public-service schemes. Its automation prototype combines OCR, candidate-field extraction, validation, and configurable rules to produce an **explainable preliminary result**.
 
-The current frontend has been refreshed with a dark, responsive design system, reusable Flask templates, accessible form states and progressive GSAP motion.
+> [!IMPORTANT]
+> VerifyOnce is a hackathon prototype, not an official government portal, identity-verification service, or authority for determining scheme eligibility. Automated results are preliminary and require human review. Use fictional data and synthetic documents only.
 
-### Screens included
+---
 
-- Landing page with product explanation, workflow and feature sections.
-- Citizen registration with client-side validation and the existing registration + simulated OTP APIs.
-- Login using email/mobile and password.
-- Citizen dashboard populated from the authenticated profile, documents and applications APIs.
-- Document centre with explicit pending-integration state (upload is not exposed because the backend has no finalized upload API).
-- Illustrative demo scheme catalogue and application-history area (scheme catalogue/create APIs are not finalized).
-- Officer review workspace as a **design-only preview**; there is no officer authentication, review queue or review-action API yet.
+## Table of Contents
 
-### Frontend files
+- The Problem
+- Our Approach
+- Features
+- Automation Workflow
+- Technology Stack
+- Project Structure
+- Getting Started
+- Environment Configuration
+- Running the Application
+- Running Tests
+- API Overview
+- Current Implementation Status
+- Security and Responsible Use
+- Roadmap
+- Contributing
+- License
+
+## The Problem
+
+Applying for different services can require people to enter similar information and provide supporting documents repeatedly. This can lead to duplicated effort, incomplete forms, inconsistent information, and uncertainty about why an application needs further attention.
+
+## Our Approach
+
+VerifyOnce is designed around a reusable citizen profile and a document-assisted workflow:
+
+1. A citizen creates a profile.
+2. The prototype demonstrates contact verification using a simulated OTP.
+3. The system creates a demo VerifyOnce Citizen ID.
+4. Supporting sample documents can be processed by the automation package.
+5. OCR and extraction identify candidate information.
+6. Validation marks information as found, missing, invalid, or uncertain.
+7. Configured demo rules are evaluated and explained.
+8. Incomplete or uncertain cases are marked for human review.
+
+## Features
+
+### Citizen Experience
+
+- Landing page explaining the product and workflow.
+- Citizen registration and login screens.
+- Demo OTP verification flow.
+- Demo VerifyOnce Citizen ID generation.
+- Citizen dashboard and profile view.
+- Document-centre and application-history interface states.
+
+### Automation Prototype
+
+- Image preprocessing and OCR using Tesseract.
+- Candidate field extraction from document text.
+- Field normalization and validation.
+- Configurable, data-driven scheme rules.
+- Rule-by-rule results with explanatory reasons.
+- Preliminary outcomes such as `preliminary_eligible`, `not_eligible`, and `needs_review`.
+- Explicit handling of missing, invalid, and uncertain values.
+
+### Developer Experience
+
+- Flask application factory.
+- JSON API with bearer-token authentication for protected routes.
+- Standardized API error responses.
+- Basic request throttling and security response headers.
+- Pytest test suite for application and automation behavior.
+
+> Some screens and modules are previews or pending integration. See Current Implementation Status.
+
+## Automation Workflow
 
 ```text
-templates/
-├── base.html
-├── index.html
-├── register.html
-├── login.html
-├── dashboard.html
-├── documents.html
-├── schemes.html
-├── officer.html
-└── _workspace_nav.html
-
-static/
-├── css/app.css
-└── js/app.js
+Sample document / supplied text
+              |
+              v
+       OCR text extraction
+              |
+              v
+      Candidate field extraction
+              |
+              v
+       Normalize and validate
+              |
+              v
+      Configurable scheme rules
+              |
+              v
+    Explainable preliminary result
+              |
+              v
+       Human review required
 ```
 
-`base.html` contains shared navigation, metadata, footer and external GSAP includes. `app.css` contains the responsive visual system. `app.js` contains API calls, form state, session handling, pending-module states and progressive animation setup.
+The standalone automation package can be used independently of Flask:
 
-## Run locally (Windows PowerShell)
+```python
+from verifyonce_automation import process_document, process_text
+
+# Process an image or file-like object
+result = process_document(
+    file_or_image=uploaded_file.stream,
+    document_type="Sample Income Certificate",
+    scheme_definition=scheme_config,
+)
+
+# Or process text when OCR has already been performed
+result = process_text(
+    raw_text="Name: Sample Citizen\nAnnual Income: 120000",
+    document_type="Sample Income Certificate",
+    scheme_definition=scheme_config,
+)
+```
+
+The exact accepted fields and configuration format are documented in `AUTOMATION_HANDOFF.md`, `docs/RULES_CONFIGURATION.md`, and `docs/INTEGRATION_CONTRACT.md`.
+
+## Technology Stack
+
+| Area | Technologies |
+|---|---|
+| Backend | Python, Flask |
+| Authentication prototype | Flask-JWT-Extended, Werkzeug password hashing |
+| Automation | Python, Tesseract OCR, pytesseract, Pillow |
+| Frontend | HTML, CSS, JavaScript, Jinja templates |
+| Database / storage integration | Supabase client (integration work pending) |
+| Testing | pytest |
+| Deployment configuration | Gunicorn; Render-compatible start command |
+
+## Project Structure
+
+```text
+VB_VerifyOnce-main/
+├── app.py
+├── requirements.txt
+├── pyproject.toml
+├── .env.example
+├── API_DOCUMENTATION.md
+├── AUTOMATION_HANDOFF.md
+├── BACKEND_STATUS.md
+├── DATABASE_ARCHITECTURE_REVIEW.md
+├── README-VerifyOnce-Full-PRD.md
+├── docs/
+│   ├── INTEGRATION_CONTRACT.md
+│   └── RULES_CONFIGURATION.md
+├── examples/
+│   ├── demo_scheme.json
+│   └── sample_document.txt
+├── rules/
+├── services/
+│   ├── document_storage.py
+│   ├── ocr_service.py
+│   └── supabase_client.py
+├── static/
+│   ├── css/
+│   │   └── app.css
+│   └── js/
+│       └── app.js
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   ├── register.html
+│   ├── login.html
+│   ├── dashboard.html
+│   ├── documents.html
+│   ├── schemes.html
+│   ├── officer.html
+│   └── _workspace_nav.html
+├── tests/
+└── verifyonce_automation/
+    ├── extraction.py
+    ├── ocr.py
+    ├── pipeline.py
+    ├── rules.py
+    └── validation.py
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10 or newer.
+- pip.
+- Git (optional, for cloning the repository).
+- Tesseract OCR installed if you want to run image OCR locally.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Void-breakers/VB_VerifyOnce.git
+cd VB_VerifyOnce
+```
+
+If you already downloaded the project, open a terminal in the project root instead.
+
+### 2. Create and Activate a Virtual Environment
+
+**Windows PowerShell**
 
 ```powershell
 py -m venv .venv
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+```
+
+**macOS / Linux**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 4. Configure Environment Variables
+
+Copy the example file:
+
+**Windows PowerShell**
+
+```powershell
 Copy-Item .env.example .env
+```
+
+**macOS / Linux**
+
+```bash
+cp .env.example .env
+```
+
+Open `.env` and set local development values. See Environment Configuration.
+
+### 5. Install Tesseract OCR
+
+The OCR service uses the Tesseract executable. Install Tesseract for your operating system and set `TESSERACT_CMD` in `.env` to its executable path if it is not available on your system PATH.
+
+Example Windows path:
+
+```dotenv
+TESSERACT_CMD=C:\Program Files\Tesseract-OCR\tesseract.exe
+```
+
+Example Linux path:
+
+```dotenv
+TESSERACT_CMD=/usr/bin/tesseract
+```
+
+The OCR service currently requests the English language model (`eng`).
+
+## Environment Configuration
+
+The `.env.example` file documents these variables:
+
+| Variable | Purpose |
+|---|---|
+| `APP_MODE` | `demo`, `test`, or `production` |
+| `SECRET_KEY` | Flask application secret; use a long random value |
+| `JWT_SECRET_KEY` | Separate secret for signing JWTs |
+| `DEMO_OTP` | Simulated OTP used by the demo flow |
+| `SUPABASE_URL` | Supabase project URL; integration is pending |
+| `SUPABASE_SECRET_KEY` | Server-side Supabase secret; never expose it in frontend code |
+| `TESSERACT_CMD` | Optional path to the Tesseract executable |
+
+For local demonstration, use `APP_MODE=demo`. The current in-memory demo authentication is intentionally disabled in `production` mode.
+
+**Never commit your real `.env` file or publish secret keys.**
+
+## Running the Application
+
+From the project root, with the virtual environment activated:
+
+```bash
 python app.py
 ```
 
-Open `http://127.0.0.1:5000`.
+Open:
 
-Run tests:
+```text
+http://127.0.0.1:5000
+```
 
-```powershell
+The application uses port `5000` by default. The `PORT` environment variable can override it.
+
+## Running Tests
+
+Run the complete test suite:
+
+```bash
 python -m pytest -v
 ```
 
-The OCR and rules prototype scripts can be run separately:
+The repository also includes standalone prototype checks:
 
-```powershell
+```bash
 python test_ocr.py
 python test_rules.py
 ```
 
-## API integration boundary
+OCR tests may require Tesseract to be installed and configured.
 
-The frontend currently integrates only the starter API contracts documented in [API_DOCUMENTATION.md](API_DOCUMENTATION.md):
+## API Overview
 
-- `POST /api/auth/register`
-- `POST /api/auth/otp/verify`
-- `POST /api/auth/login`
-- `GET /api/citizens/me`
-- `GET /api/documents`
-- `GET /api/applications`
+The current starter API base URL is:
 
-JWTs are held in `sessionStorage` and sent as `Authorization: Bearer ...` to match the current Flask API contract. This is a pragmatic prototype choice, not the preferred production session design: a production deployment should consider secure, HttpOnly, SameSite cookies and CSRF protection, agreed with the backend lead.
+```text
+http://127.0.0.1:5000
+```
 
-The UI does not fabricate API records. `module_status: pending_integration` is displayed as pending rather than being represented as a genuine empty account. Scheme cards are clearly labelled illustrative previews. The officer workspace is not connected to APIs and must not be treated as an authorization boundary.
+| Method | Endpoint | Purpose | Authentication |
+|---|---|---|---|
+| `GET` | `/api/health` | Health check | No |
+| `POST` | `/api/auth/register` | Demo registration | No |
+| `POST` | `/api/auth/otp/verify` | Verify simulated OTP | No |
+| `POST` | `/api/auth/login` | Citizen login | No |
+| `GET` | `/api/citizens/me` | Current citizen profile | Bearer token |
+| `GET` | `/api/documents` | Document module status | Bearer token |
+| `GET` | `/api/applications` | Application module status | Bearer token |
 
-## Backend and database status
+Protected requests use:
 
-See [DATABASE_ARCHITECTURE_REVIEW.md](DATABASE_ARCHITECTURE_REVIEW.md) for the PRD-based architecture review and proposed logical entities awaiting Backend Lead approval. The database PRD describes conceptual entities (`citizens`/`users`, `documents`, `schemes`, `applications`, `automation_results`, `reviews`, `audit_logs`) but explicitly leaves final table names and fields to the database teammate. No SQL schema has been invented or added in this frontend update. Coordinate the final schema and API request/response contracts with the backend and database leads before enabling persistence, uploads, scheme submission or officer actions.
+```http
+Authorization: Bearer <access_token>
+```
 
-The current authentication implementation is in-memory demo/test only. Accounts disappear when the process restarts. `APP_MODE=production` intentionally disables demo authentication until persistent auth is implemented.
+All API request bodies must use JSON. For request examples, response formats, and error codes, see `API_DOCUMENTATION.md`.
 
-## Configuration and deployment
+## Current Implementation Status
 
-Set `APP_MODE=demo` for local hackathon demonstration. Set distinct, long random `SECRET_KEY` and `JWT_SECRET_KEY` values in the server environment. Never commit `.env` or expose Supabase secret/service keys to browser JavaScript.
+The repository contains a working prototype, but not every planned product feature is integrated.
 
-Render:
-- Build: `pip install -r requirements.txt`
-- Start: `gunicorn app:app`
+| Component | Current Status |
+|---|---|
+| Flask web application and page routes | Implemented |
+| Registration, simulated OTP, and login | Demo/test mode; in-memory only |
+| JWT-protected citizen profile endpoint | Implemented for demo accounts |
+| OCR and automation package | Standalone prototype included |
+| Configurable preliminary rules engine | Included in automation package |
+| Documents API and persistence | Pending integration |
+| Applications API and persistence | Pending integration |
+| Supabase database integration | Not finalized |
+| Document upload API | Not exposed by the current Flask app |
+| Officer review workspace | Design preview; no complete review authorization or action API |
+| Scheme catalogue and submission | Illustrative frontend preview; APIs not finalized |
 
-## Prototype safety
+The demo authentication data is lost when the Flask process restarts. The current OCR and rules modules are not yet wired into Flask API routes. Supabase helper code does not mean that persistent user, document, or application workflows are complete.
 
-- Use fictional names and synthetic records only.
-- Do not upload real Aadhaar, PAN, bank, health or other sensitive documents.
-- OTP is simulated; no SMS/email provider is connected.
-- OCR output is untrusted and does not establish document authenticity.
-- Scheme rules and results are illustrative and preliminary, never official decisions.
+For implementation handoff details, see `BACKEND_STATUS.md`, `AUTOMATION_HANDOFF.md`, and `DATABASE_ARCHITECTURE_REVIEW.md`.
+
+## Security and Responsible Use
+
+- Use fictional names, sample records, and synthetic documents only.
+- Do not upload real Aadhaar, PAN, bank, health, or other sensitive personal documents.
+- OTP verification is simulated; no SMS or email provider is connected.
+- Demo accounts are stored in memory and are not suitable for real users.
+- OCR extracts candidate text; it does not prove that a document is genuine.
+- Preliminary rules results are not official eligibility decisions.
 - Human review must remain available for uncertain or consequential cases.
+- Do not deploy the demo authentication flow as a production identity system.
+- Keep server secrets out of source control and browser JavaScript.
+- Production deployment requires persistent authentication, finalized database/API contracts, authorization checks, secure document handling, and production-grade rate limiting.
+
+## Roadmap
+
+The following are potential next steps, subject to team decisions and integration contracts:
+
+- Finalize and approve the database schema.
+- Integrate persistent authentication and account storage.
+- Connect document metadata and private storage to authenticated APIs.
+- Integrate the automation pipeline with the backend.
+- Finalize scheme catalogue and application APIs.
+- Implement backend-enforced officer roles and review actions.
+- Add audit logging and production-grade shared rate limiting.
+- Complete end-to-end testing of the citizen-to-review workflow.
+
+## Contributing
+
+Contributions and feedback are welcome. Before implementing a cross-module feature, coordinate the API contract and data ownership with the relevant team members. Avoid inventing database tables or API fields before the team has agreed on the integration design.
+
+Suggested contribution workflow:
+
+1. Create a focused branch.
+2. Make a small, clearly scoped change.
+3. Run the relevant tests.
+4. Update documentation when behavior or API contracts change.
+5. Open a pull request describing the change and test results.
+
+## License
+
+No license file was present in the supplied project archive. Add a `LICENSE` file before describing the project as open source or specifying reuse permissions.

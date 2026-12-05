@@ -9,7 +9,7 @@ async function api(path, options = {}) {
   if (getToken()) headers.Authorization = `Bearer ${getToken()}`;
   const response = await fetch(`${API_BASE}${path}`, { ...options, headers });
   const payload = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(payload.message || `Request failed (${response.status})`);
+  if (!response.ok) throw new Error(payload.error?.message || payload.message || `Request failed (${response.status})`);
   return payload;
 }
 
